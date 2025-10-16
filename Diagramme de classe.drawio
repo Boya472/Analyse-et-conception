@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" version="28.2.7">
+  <diagram name="Diagramme de Classe" id="4icQ1N9LqOEjNm_OqXT2">
+    <mxGraphModel dx="1025" dy="425" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-2" value="Utilisateur&#xa;---&#xa;- idUtilisateur: int&#xa;- email: string&#xa;- motDePasse: string&#xa;- telephone: string&#xa;- dateInscription: date&#xa;---&#xa;+ seConnecter()&#xa;+ reinitialiserMotDePasse()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="340" y="730" width="220" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-3" value="Administrateur&#xa;---&#xa;- idAdmin: int&#xa;- nomComplet: string&#xa;---&#xa;+ enregistrerPlantation()&#xa;+ enregistrerRecolte()&#xa;+ gererCatalogue()&#xa;+ validerCommande()&#xa;+ consulterStatistiques()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d4e6f1;strokeColor=#4d94ff;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1000" width="220" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-4" value="ClientProfessionnel&#xa;---&#xa;- idClient: int&#xa;- nomEntreprise: string&#xa;- secteurActivite: string&#xa;- adresse: string&#xa;- responsable: string&#xa;- statut: string&#xa;---&#xa;+ passerCommande()&#xa;+ consulterCommandes()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d4e6f1;strokeColor=#4d94ff;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="730" width="220" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-5" value="ClientParticulier&#xa;---&#xa;- idClient: int&#xa;- nom: string&#xa;- prenom: string&#xa;- adresse: string&#xa;---&#xa;+ passerCommande()&#xa;+ consulterCommandes()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d4e6f1;strokeColor:#4d94ff;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="970" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-6" value="Plantation&#xa;---&#xa;- idPlantation: int&#xa;- typeLegume: string&#xa;- datePlantation: date&#xa;- quantitePlantee: int&#xa;- dateRecoltePrevue: date&#xa;- statut: string&#xa;---&#xa;+ calculerDateRecolte()&#xa;+ getCycleVegetatif()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="730" width="220" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-7" value="Recolte&#xa;---&#xa;- idRecolte: int&#xa;- idPlantation: int&#xa;- dateRecolte: date&#xa;- quantiteRecoltee: int&#xa;- typeLegume: string&#xa;---&#xa;+ enregistrerRecolte()&#xa;+ mettreAJourStock()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="970" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-8" value="Produit&#xa;---&#xa;- idProduit: int&#xa;- nom: string&#xa;- description: string&#xa;- photo: string&#xa;- prixB2B: float&#xa;- prixB2C: float&#xa;- stockDisponible: int&#xa;---&#xa;+ mettreAJourStock()&#xa;+ afficherPrix()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="730" width="220" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-9" value="Commande&#xa;---&#xa;- idCommande: int&#xa;- idClient: int&#xa;- dateCommande: date&#xa;- statut: string&#xa;- montantTotal: float&#xa;- adresseLivraison: string&#xa;- zoneLivraison: string&#xa;---&#xa;+ creerCommande()&#xa;+ validerCommande()&#xa;+ suivreCommande()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5f4e6;strokeColor=#82b366;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="970" width="220" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-10" value="LigneCommande&#xa;---&#xa;- idLigne: int&#xa;- idCommande: int&#xa;- idProduit: int&#xa;- quantite: int&#xa;- prixUnitaire: float&#xa;- sousTotal: float&#xa;---&#xa;+ calculerSousTotal()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5f4e6;strokeColor=#82b366;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="1200" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-11" value="Paiement&#xa;---&#xa;- idPaiement: int&#xa;- idCommande: int&#xa;- montant: float&#xa;- modePaiement: string&#xa;- datePaiement: date&#xa;- statut: string&#xa;---&#xa;+ effectuerPaiement()&#xa;+ confirmerPaiement()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor:#d79b00;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="1200" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-12" value="Livraison&#xa;---&#xa;- idLivraison: int&#xa;- idCommande: int&#xa;- zoneLivraison: string&#xa;- fraisLivraison: float&#xa;- dateExpedition: date&#xa;- statut: string&#xa;---&#xa;+ enregistrerLivraison()&#xa;+ notifierClient()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor=#d79b00;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="1200" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-13" value="Panier&#xa;---&#xa;- idPanier: int&#xa;- idClient: int&#xa;- lignesArticles: LigneArticle[]&#xa;- dateCreation: date&#xa;---&#xa;+ ajouterArticle()&#xa;+ supprimerArticle()&#xa;+ calculerTotal()&#xa;+ viderPanier()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cbad;strokeColor=#c0504d;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1240" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-14" value="" style="endArrow=block;endFill=0;html=1;strokeWidth=2;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-3" target="t-oXeDBVNA_vEY7lbYMO-2">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-15" value="" style="endArrow=block;endFill=0;html=1;strokeWidth=2;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-4" target="t-oXeDBVNA_vEY7lbYMO-2">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-16" value="" style="endArrow=block;endFill=0;html=1;strokeWidth=2;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-5" target="t-oXeDBVNA_vEY7lbYMO-2">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-17" value="crée" style="endArrow=none;html=1;strokeWidth=1;fontSize=10;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-3" target="t-oXeDBVNA_vEY7lbYMO-6">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-18" value="génère" style="endArrow=none;html=1;strokeWidth=1;fontSize=10;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-7" target="t-oXeDBVNA_vEY7lbYMO-8">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-19" value="contient 1..*" style="endArrow=none;html=1;strokeWidth=1;fontSize=10;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-9" target="t-oXeDBVNA_vEY7lbYMO-10">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-21" value="dispose" style="endArrow=none;html=1;strokeWidth=1;fontSize=10;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-9" target="t-oXeDBVNA_vEY7lbYMO-11">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-22" value="génère" style="endArrow=none;html=1;strokeWidth=1;fontSize=10;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-9" target="t-oXeDBVNA_vEY7lbYMO-12">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-23" value="passe 1..*" style="endArrow=none;html=1;strokeWidth=1;fontSize=10;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-4" target="t-oXeDBVNA_vEY7lbYMO-9">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-24" value="possède" style="endArrow=none;html=1;strokeWidth=1;fontSize=10;" edge="1" parent="1" source="t-oXeDBVNA_vEY7lbYMO-5" target="t-oXeDBVNA_vEY7lbYMO-13">
+          <mxGeometry width="160" height="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t-oXeDBVNA_vEY7lbYMO-25" value="référence" style="endArrow=none;html=1;strokeWidth=1;fontSize=10;" edge="1" parent="1">
+          <mxGeometry width="160" height="160" relative="1" as="geometry">
+            <mxPoint x="1460" y="960" as="sourcePoint" />
+            <mxPoint x="1460" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
